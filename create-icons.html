@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Icon Generator</title></head>
+<body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF5EF;font-family:Arial;">
+<div style="text-align:center;">
+  <canvas id="canvas192" width="192" height="192" style="display:none;"></canvas>
+  <canvas id="canvas512" width="512" height="512" style="display:none;"></canvas>
+  <div style="margin:20px;">
+    <h2 style="color:#9A5A61;">🎨 أيقونات التطبيق</h2>
+    <img id="icon192" style="width:192px;height:192px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin:10px;">
+    <br>
+    <a id="download192" download="icon-192.png" style="display:inline-block;margin:10px;padding:12px 24px;background:#C4848A;color:white;text-decoration:none;border-radius:8px;">تحميل أيقونة 192×192</a>
+    <br><br>
+    <img id="icon512" style="width:256px;height:256px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin:10px;">
+    <br>
+    <a id="download512" download="icon-512.png" style="display:inline-block;margin:10px;padding:12px 24px;background:#C4848A;color:white;text-decoration:none;border-radius:8px;">تحميل أيقونة 512×512</a>
+  </div>
+</div>
+<script>
+function createIcon(size) {
+  const canvas = document.getElementById('canvas' + size);
+  const ctx = canvas.getContext('2d');
+  
+  // خلفية
+  const gradient = ctx.createLinearGradient(0, 0, size, size);
+  gradient.addColorStop(0, '#C4848A');
+  gradient.addColorStop(1, '#9A5A61');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  
+  // نجمة ديكور
+  ctx.fillStyle = '#EDD9A3';
+  ctx.font = `${size * 0.25}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('✦', size/2, size * 0.35);
+  
+  // حرف B
+  ctx.fillStyle = 'white';
+  ctx.font = `bold ${size * 0.35}px "Cormorant Garamond", serif`;
+  ctx.fillText('B', size/2, size * 0.65);
+  
+  return canvas.toDataURL('image/png');
+}
+
+const icon192 = createIcon(192);
+const icon512 = createIcon(512);
+
+document.getElementById('icon192').src = icon192;
+document.getElementById('icon512').src = icon512;
+document.getElementById('download192').href = icon192;
+document.getElementById('download512').href = icon512;
+</script>
+</body>
+</html>
